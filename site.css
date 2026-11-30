@@ -38,6 +38,18 @@ body {
 .highlight { color: var(--primary); }
 
 /* Navigation */
+.skip-link {
+    position: fixed;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 1001;
+    padding: 0.65rem 1rem;
+    border-radius: 0.5rem;
+    background: var(--text-main);
+    color: var(--bg-deep);
+    transform: translateY(calc(-100% - 1rem));
+}
+.skip-link:focus { transform: none; }
 nav {
     position: fixed;
     top: 0; width: 100%;
@@ -190,6 +202,7 @@ nav a:focus-visible {
 
 /* Infographic 1: Sensing Flow */
 .flow-container {
+    container-type: inline-size;
     display: flex;
     justify-content: space-between;
     align-items: stretch;
@@ -207,6 +220,7 @@ nav a:focus-visible {
     position: relative;
 }
 .flow-step::after {
+    display: none;
     content: '→';
     position: absolute;
     right: -0.5rem; top: 50%;
@@ -215,8 +229,11 @@ nav a:focus-visible {
     font-size: 1.5rem;
     opacity: 0.5;
 }
-.flow-step:last-child::after { display: none; }
-.flow-step h4 { color: var(--primary); margin-bottom: 1rem; display: flex; align-items: center; gap: 8px; }
+/* Three 280px cards and two 1rem gaps fit on one row. */
+@container (min-width: calc(840px + 2rem)) {
+    .flow-step:not(:last-child)::after { display: block; }
+}
+.flow-step h3 { color: var(--primary); margin-bottom: 1rem; font-size: 1rem; display: flex; align-items: center; gap: 8px; }
 .flow-list { list-style: none; font-size: 0.9rem; color: var(--text-dim); }
 .flow-list li { margin-bottom: 0.5rem; padding-left: 1rem; position: relative; }
 .flow-list li::before { content: '•'; position: absolute; left: 0; color: var(--primary); }
@@ -373,7 +390,6 @@ footer {
         color: var(--text-main);
         font-weight: 700;
     }
-    .flow-step::after { display: none; }
 }
 
 /* Embedded architecture figure */

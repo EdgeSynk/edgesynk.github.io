@@ -41,11 +41,18 @@ navToggle.hidden = false;
 
 const languageSwitch = document.querySelector('.language-switch');
 const languagePage = new URL(languageSwitch.href);
+const sections = Array.from(document.querySelectorAll('main > section[id]')).reverse();
+const navigation = navToggle.closest('nav');
 const syncLanguageLink = () => {
-    const section = document.getElementById(window.location.hash.slice(1));
-    languagePage.hash = section?.matches('section') ? window.location.hash : '';
+    const navBottom = navigation.getBoundingClientRect().bottom;
+    const readingLine = navBottom + (window.innerHeight - navBottom) * 0.25;
+    const section = sections.find(item => item.getBoundingClientRect().top <= readingLine);
+    languagePage.hash = section?.id || '';
     languageSwitch.href = languagePage.href;
 };
 
-syncLanguageLink();
-window.addEventListener('hashchange', syncLanguageLink);
+window.addEventListener('pageshow', syncLanguageLink);
+languageSwitch.addEventListener('focus', syncLanguageLink);
+languageSwitch.addEventListener('pointerdown', syncLanguageLink);
+languageSwitch.addEventListener('contextmenu', syncLanguageLink);
+languageSwitch.addEventListener('click', syncLanguageLink);
