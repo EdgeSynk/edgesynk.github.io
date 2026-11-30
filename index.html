@@ -9,6 +9,7 @@
 <link rel="alternate" hreflang="ko" href="https://www.edgesynk.com/"/>
 <link rel="alternate" hreflang="en" href="https://www.edgesynk.com/en/"/>
 <link rel="alternate" hreflang="x-default" href="https://www.edgesynk.com/"/>
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32"/>
 <link rel="stylesheet" href="site.css"/>
 </head>
 <body>
@@ -16,7 +17,7 @@
 <div class="container">
 <a class="logo" href="#">
 <div class="logo-icon">
-<img alt="EdgeSynk 로고" src="images/edgesynk-logo-1.png"/>
+<img alt="EdgeSynk 로고" src="images/edgesynk-logo.webp"/>
 </div>
                 EdgeSynk
             </a>
@@ -50,9 +51,10 @@
 </div>
 </div>
 </div>
-<div class="hero-visual">
-<img alt="EdgeSynk 3D LiDAR 스캔 시각화" src="images/3d-3.png" width="1657" height="927"/>
-</div>
+<picture class="hero-visual">
+<source media="(max-width: 768px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"/>
+<img alt="EdgeSynk 3D LiDAR 스캔 시각화" src="images/lidar-scan-560.webp" srcset="images/lidar-scan-560.webp 560w, images/lidar-scan-1120.webp 1120w" sizes="(min-width: 1334px) 560px, 42vw" width="560" height="313"/>
+</picture>
 </section>
 <section class="section-padding reveal" id="business">
 <div class="container">
@@ -152,6 +154,7 @@
 <h3>안전감시 서비스 네트워크 구성도</h3>
 <p>광학기반 3D 엣지모듈의 측정·판단 결과가 Wi‑Fi를 거쳐 서버에 기록되고, 관리자와 가입자 앱으로 연계되는 전체 흐름입니다.</p>
 </div>
+<a class="scenario-figure-link" href="images/safety_monitoring_architecture.svg">구성도 원본 보기</a>
 </div>
 <div class="scenario-figure">
 <img alt="광학기반 3D 엣지모듈 안전감시 서비스 네트워크 구성도" src="images/safety_monitoring_architecture.svg" width="1200" height="675" loading="lazy"/>
@@ -191,31 +194,37 @@
 <h2>EdgeSynk만의 차별성</h2>
 </div>
 <div class="compare-box">
-<div class="compare-row header">
-<div class="compare-cell">구분</div>
-<div class="compare-cell">기존 방식 (CCTV / 2D 센서)</div>
-<div class="compare-cell">EdgeSynk 솔루션</div>
-</div>
-<div class="compare-row">
-<div class="compare-cell">개인정보보호</div>
-<div class="compare-cell">영상 노출에 따른 심각한 프라이버시 침해</div>
-<div class="compare-cell highlight">포인트클라우드 기반 완전 비식별 감지</div>
-</div>
-<div class="compare-row">
-<div class="compare-cell">감지 정밀도</div>
-<div class="compare-cell">조도 영향 큼, 사물 겹침 시 거리 측정 불가</div>
-<div class="compare-cell highlight">3D LiDAR 정밀 거리 측정 및 환경 무관 감지</div>
-</div>
-<div class="compare-row">
-<div class="compare-cell">신뢰성</div>
-<div class="compare-cell">단일 센서 의존으로 오탐 발생률 높음</div>
-<div class="compare-cell highlight">LiDAR + 오디오 융합으로 다차원 교차 검증</div>
-</div>
-<div class="compare-row">
-<div class="compare-cell">운영 효율</div>
-<div class="compare-cell">중앙 서버 과부하 및 통신 비용 발생</div>
-<div class="compare-cell highlight">K-NPU 엣지 AI 처리로 저전력/저비용 운영</div>
-</div>
+<table class="compare-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th scope="col" role="columnheader">구분</th>
+<th scope="col" role="columnheader">기존 방식 (CCTV / 2D 센서)</th>
+<th scope="col" role="columnheader">EdgeSynk 솔루션</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<th scope="row" role="rowheader">개인정보보호</th>
+<td role="cell"><span class="compare-label" aria-hidden="true">기존 방식</span>영상 노출에 따른 심각한 프라이버시 침해</td>
+<td class="highlight" role="cell"><span class="compare-label" aria-hidden="true">EdgeSynk 솔루션</span>포인트클라우드 기반 완전 비식별 감지</td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader">감지 정밀도</th>
+<td role="cell"><span class="compare-label" aria-hidden="true">기존 방식</span>조도 영향 큼, 사물 겹침 시 거리 측정 불가</td>
+<td class="highlight" role="cell"><span class="compare-label" aria-hidden="true">EdgeSynk 솔루션</span>3D LiDAR 정밀 거리 측정 및 환경 무관 감지</td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader">신뢰성</th>
+<td role="cell"><span class="compare-label" aria-hidden="true">기존 방식</span>단일 센서 의존으로 오탐 발생률 높음</td>
+<td class="highlight" role="cell"><span class="compare-label" aria-hidden="true">EdgeSynk 솔루션</span>LiDAR + 오디오 융합으로 다차원 교차 검증</td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader">운영 효율</th>
+<td role="cell"><span class="compare-label" aria-hidden="true">기존 방식</span>중앙 서버 과부하 및 통신 비용 발생</td>
+<td class="highlight" role="cell"><span class="compare-label" aria-hidden="true">EdgeSynk 솔루션</span>K-NPU 엣지 AI 처리로 저전력/저비용 운영</td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
 </section>
@@ -271,12 +280,12 @@
 <div class="footer-content">
 <div class="footer-info">
 <div class="logo" style="margin-bottom:1.5rem;">
-<div class="logo-icon"><img alt="EdgeSynk 로고" src="images/edgesynk-logo-1.png"/></div>
+<div class="logo-icon"><img alt="EdgeSynk 로고" src="images/edgesynk-logo.webp"/></div>
                         EdgeSynk
                     </div>
 <p>주식회사 엣지싱크 (EdgeSynk Co., LTD)</p>
 <p>주소: (61452) 전남광주통합특별시 동구 조선대1길 17. 조선대학교 창업보육센터 4107호</p>
-<p>이메일: <a class="__cf_email__" data-cfemail="c8adacafadbbb1a6a388afa5a9a1a4e6aba7a5" href="mailto:c.ghiu.lee@gmail.com">c.ghiu.lee@gmail.com</a></p>
+<p>이메일: <a href="mailto:c.ghiu.lee@gmail.com">c.ghiu.lee@gmail.com</a></p>
 </div>
 <div style="color:var(--text-dim); font-size:0.9rem;">
 <p>© 2026 EdgeSynk Co., LTD. All rights reserved.</p>
@@ -284,7 +293,6 @@
 </div>
 </div>
 </footer>
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
 <script src="site.js"></script>
 </body>
 </html>

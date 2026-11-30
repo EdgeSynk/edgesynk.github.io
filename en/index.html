@@ -9,6 +9,7 @@
 <link rel="alternate" hreflang="ko" href="https://www.edgesynk.com/"/>
 <link rel="alternate" hreflang="en" href="https://www.edgesynk.com/en/"/>
 <link rel="alternate" hreflang="x-default" href="https://www.edgesynk.com/"/>
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32"/>
 <link rel="stylesheet" href="../site.css"/>
 </head>
 <body>
@@ -16,7 +17,7 @@
 <div class="container">
 <a class="logo" href="#">
 <div class="logo-icon">
-<img alt="EdgeSynk logo" src="../images/edgesynk-logo-1.png"/>
+<img alt="EdgeSynk logo" src="../images/edgesynk-logo.webp"/>
 </div>
                 EdgeSynk
             </a>
@@ -50,9 +51,10 @@
 </div>
 </div>
 </div>
-<div class="hero-visual">
-<img alt="EdgeSynk 3D LiDAR scan visualization" src="../images/3d-3.png" width="1657" height="927"/>
-</div>
+<picture class="hero-visual">
+<source media="(max-width: 768px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"/>
+<img alt="EdgeSynk 3D LiDAR scan visualization" src="../images/lidar-scan-560.webp" srcset="../images/lidar-scan-560.webp 560w, ../images/lidar-scan-1120.webp 1120w" sizes="(min-width: 1334px) 560px, 42vw" width="560" height="313"/>
+</picture>
 </section>
 <section class="section-padding reveal" id="business">
 <div class="container">
@@ -152,6 +154,7 @@
 <h3>Safety monitoring network</h3>
 <p>The optical 3D edge module sends measurements and risk assessments over Wi-Fi to a server that logs them and connects to the operator dashboard and subscriber app.</p>
 </div>
+<a class="scenario-figure-link" href="../images/safety_monitoring_architecture_en.svg">View full-size diagram</a>
 </div>
 <div class="scenario-figure">
 <img alt="Safety monitoring network linking an optical 3D edge module, a server, an operator dashboard, and a subscriber app" src="../images/safety_monitoring_architecture_en.svg" width="1200" height="675" loading="lazy"/>
@@ -191,31 +194,37 @@
 <h2>How EdgeSynk compares</h2>
 </div>
 <div class="compare-box">
-<div class="compare-row header">
-<div class="compare-cell">Criterion</div>
-<div class="compare-cell">Conventional CCTV / 2D sensors</div>
-<div class="compare-cell">EdgeSynk solution</div>
-</div>
-<div class="compare-row">
-<div class="compare-cell">Privacy</div>
-<div class="compare-cell">Exposure of video footage can compromise personal privacy</div>
-<div class="compare-cell highlight">De-identified detection using 3D point clouds</div>
-</div>
-<div class="compare-row">
-<div class="compare-cell">Detection precision</div>
-<div class="compare-cell">Lighting can affect performance, and overlapping objects make distance hard to estimate</div>
-<div class="compare-cell highlight">Precise 3D LiDAR ranging without relying on ambient light</div>
-</div>
-<div class="compare-row">
-<div class="compare-cell">Reliability</div>
-<div class="compare-cell">Relying on a single sensor can lead to more false alarms</div>
-<div class="compare-cell highlight">LiDAR and audio signals cross-check detected events</div>
-</div>
-<div class="compare-row">
-<div class="compare-cell">Operational efficiency</div>
-<div class="compare-cell">Central processing can increase server load and network costs</div>
-<div class="compare-cell highlight">K-NPU edge AI supports lower power consumption and operating costs</div>
-</div>
+<table class="compare-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th scope="col" role="columnheader">Criterion</th>
+<th scope="col" role="columnheader">Conventional CCTV / 2D sensors</th>
+<th scope="col" role="columnheader">EdgeSynk solution</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<th scope="row" role="rowheader">Privacy</th>
+<td role="cell"><span class="compare-label" aria-hidden="true">Conventional approach</span>Exposure of video footage can compromise personal privacy</td>
+<td class="highlight" role="cell"><span class="compare-label" aria-hidden="true">EdgeSynk solution</span>De-identified detection using 3D point clouds</td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader">Detection precision</th>
+<td role="cell"><span class="compare-label" aria-hidden="true">Conventional approach</span>Lighting can affect performance, and overlapping objects make distance hard to estimate</td>
+<td class="highlight" role="cell"><span class="compare-label" aria-hidden="true">EdgeSynk solution</span>Precise 3D LiDAR ranging without relying on ambient light</td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader">Reliability</th>
+<td role="cell"><span class="compare-label" aria-hidden="true">Conventional approach</span>Relying on a single sensor can lead to more false alarms</td>
+<td class="highlight" role="cell"><span class="compare-label" aria-hidden="true">EdgeSynk solution</span>LiDAR and audio signals cross-check detected events</td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader">Operational efficiency</th>
+<td role="cell"><span class="compare-label" aria-hidden="true">Conventional approach</span>Central processing can increase server load and network costs</td>
+<td class="highlight" role="cell"><span class="compare-label" aria-hidden="true">EdgeSynk solution</span>K-NPU edge AI supports lower power consumption and operating costs</td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
 </section>
@@ -271,7 +280,7 @@
 <div class="footer-content">
 <div class="footer-info">
 <div class="logo" style="margin-bottom:1.5rem;">
-<div class="logo-icon"><img alt="EdgeSynk logo" src="../images/edgesynk-logo-1.png"/></div>
+<div class="logo-icon"><img alt="EdgeSynk logo" src="../images/edgesynk-logo.webp"/></div>
                         EdgeSynk
                     </div>
 <p>EdgeSynk Co., Ltd.</p>
